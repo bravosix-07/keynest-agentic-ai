@@ -5,11 +5,12 @@ An AI agent built with **n8n + Supabase (Postgres, pgvector) + OpenAI** that ans
 > All company names, listings and policies are **fictional sample data**.
 
 ![n8n workflow](media/n8n.png)
-<!-- PASTE YOUR n8n WORKFLOW SCREENSHOT: save it as docs/assets/n8n-workflow.png (or replace the path above) -->
 
-https://github.com/user-attachments/assets/REPLACE-WITH-YOUR-VIDEO-ID
-<!-- PASTE YOUR DEMO VIDEO: drag-and-drop the screen recording (n8n dashboard + chat running) into this README
-     while editing on GitHub; it generates the link above. Or use: [![Demo](docs/assets/demo-thumb.png)](YOUR_VIDEO_URL) -->
+## Project Demonstration
+
+Watch the complete KeyNest project demonstration:
+
+[▶ Watch KeyNest Demo on YouTube](https://youtu.be/G3uS7dxfP6E)>
 
 ## Features
 
