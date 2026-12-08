@@ -5,11 +5,12 @@ An AI agent built with **n8n + Supabase (Postgres, pgvector) + OpenAI** that ans
 > All company names, listings and policies are **fictional sample data**.
 
 ![n8n workflow](media/n8n.png)
-<!-- PASTE YOUR n8n WORKFLOW SCREENSHOT: save it as docs/assets/n8n-workflow.png (or replace the path above) -->
 
-https://github.com/user-attachments/assets/REPLACE-WITH-YOUR-VIDEO-ID
-<!-- PASTE YOUR DEMO VIDEO: drag-and-drop the screen recording (n8n dashboard + chat running) into this README
-     while editing on GitHub; it generates the link above. Or use: [![Demo](docs/assets/demo-thumb.png)](YOUR_VIDEO_URL) -->
+## Project Demonstration
+
+Watch the complete KeyNest project demonstration:
+
+[▶ Watch KeyNest Demo on YouTube](https://youtu.be/G3uS7dxfP6E)>
 
 ## Features
 
@@ -53,7 +54,19 @@ graph LR
 | Testing / CI | `psql` smoke tests, Python 3 eval harness (stdlib only), GitHub Actions with a pgvector service container |
 | Local runtime (optional) | Docker Compose (self-hosted n8n) |
 
-## Steps to execute
+## Project layout
+
+```
+database/   01_listings.sql  02_knowledge_base.sql  03_viewing_requests.sql  04_hybrid_search.sql  05_flex_hardening.sql
+data/       listings.csv (40 rows)   knowledge/*.md (9 documents)
+scripts/    setup-database.sh   run_eval.py   diagnose.py
+tests/      db_smoke_test.sql   flex_robustness_test.sql   questions.json
+docs/       n8n-build-guide.md   system-prompt.md   assets/ (workflow screenshot, demo video thumbnail)
+```
+
+## Setup and execution
+
+### Run with the included rental dataset
 
 **Prerequisites:** a Supabase project, an OpenAI API key, an n8n instance (Cloud or Docker), Python 3.9+, and `psql` for the database steps.
 
@@ -85,6 +98,19 @@ graph LR
    `--debug` needs **Return Intermediate Steps** enabled on the AI Agent node.
 
 **Windows PowerShell:** the `VAR=value command` syntax is bash-only. Put values in `.env` (loaded automatically) or use `$env:CHAT_WEBHOOK_URL = "..."`.
+
+### Adapt the agentic RAG system to your own dataset
+
+The rental dataset is an example of the architecture, not a requirement for the agentic RAG approach. You can adapt the same SQL retrieval, vector retrieval and agentic tool routing to domains such as e-commerce, education or IT support. The current implementation is rental-specific, so a different domain requires changes to the schema, tools and prompt; replacing the CSV alone is not sufficient.
+
+1. **Prepare your data.** Separate structured records (e.g. product inventory or course catalogs) from unstructured documents (e.g. policies, manuals or FAQs). Prepare structured records as CSV and text documents as Markdown, following the existing `data/` organization.
+2. **Adapt structured retrieval.** Update `database/01_listings.sql` with your domain's table, columns, filters and RPC functions. Update the CSV path, staging table, column mapping and conflict key in `scripts/setup-database.sh` to match your schema. Preserve parameter validation, bounded results and read-only access for the retrieval tool. The existing loader skips conflicting listing codes rather than updating them; choose an appropriate import strategy for your own records.
+3. **Prepare the knowledge base.** Replace the sample documents in `data/knowledge/` with your own. The `content`, `embedding` and `metadata` structure in `database/02_knowledge_base.sql` can be reused. If you rename the vector table, update the SQL retrieval functions, the optional hybrid search in `database/04_hybrid_search.sql`, and both n8n vector store nodes accordingly. Use the same embedding model for ingestion and retrieval; the existing schema expects 1536-dimensional vectors. Adapt metadata and chunking to your documents. Use a separate knowledge base or remove obsolete sample chunks before ingestion to avoid mixing domains or duplicating documents.
+4. **Adapt the n8n agent and tools.** Follow [docs/n8n-build-guide.md](docs/n8n-build-guide.md) for the chat and ingestion workflows. Update the structured HTTP tool's RPC endpoint, JSON body, model-provided parameters and description to match your new schema. Update the `search_knowledge` description and system prompt to explain the new domain, when to use each tool, when both are needed, and how to handle missing results. If using Docker, the existing knowledge directory is mounted at `/files/knowledge/`; update the ingestion source if you change the directory or file format.
+5. **Adapt or disable write actions.** `request_viewing` and `database/03_viewing_requests.sql` are rental-specific. If your domain only needs question answering, omit the booking tool and its schema from your adapted setup. If it needs actions such as reservations or service requests, implement the corresponding database function, validation, permissions and explicit user-confirmation flow. Do not expose the service-role key to the client.
+6. **Execute and validate.** Configure the credentials and environment as described above, run the adapted database setup, ingest your documents, configure and activate the n8n chat workflow, and set `CHAT_WEBHOOK_URL`. Update `tests/questions.json`, the database smoke tests and `scripts/diagnose.py` to reflect your schema and expected results. Run `python scripts/run_eval.py` against the adapted webhook. Include structured, semantic, mixed, no-result and prompt-injection cases, and inspect intermediate tool calls to verify routing. Test any write action separately, including invalid and unauthorized requests.
+
+The existing rental evaluation results do not establish accuracy for a new dataset; evaluate each adapted domain independently. This is an adaptation guide, not an automatic dataset-import feature.
 
 ## Evaluation result
 
@@ -126,13 +152,3 @@ Debugging approach: separate layers first (`diagnose.py` proves the data, RLS an
 - Tracing and monitoring (Langfuse or LangSmith); LLM-as-judge scoring in addition to substring checks.
 - Authentication in front of the chat webhook and a front-end chat widget.
 - Export the workflows to `workflows/` and add them to CI as JSON validation.
-
-## Project layout
-
-```
-database/   01_listings.sql  02_knowledge_base.sql  03_viewing_requests.sql  04_hybrid_search.sql  05_flex_hardening.sql
-data/       listings.csv (40 rows)   knowledge/*.md (9 documents)
-scripts/    setup-database.sh   run_eval.py   diagnose.py
-tests/      db_smoke_test.sql   flex_robustness_test.sql   questions.json
-docs/       n8n-build-guide.md   system-prompt.md   assets/ (workflow screenshot, demo video thumbnail)
-```
