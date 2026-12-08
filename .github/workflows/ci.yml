@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  database:
+    name: SQL + data tests (real Postgres with pgvector)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install psql client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Create the roles Supabase provides
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;"
+      - name: Apply schema and load sample data
+        run: ./scripts/setup-database.sh
+      - name: Re-run setup (must be idempotent)
+        run: ./scripts/setup-database.sh
+      - name: Smoke tests
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f tests/db_smoke_test.sql
+
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON and YAML
+        run: |
+          python3 -c "import json; json.load(open('tests/questions.json'))"
+          if [ -f n8n-workflow.json ]; then python3 -c "import json; json.load(open('n8n-workflow.json'))"; fi
+          python3 -m pip install -q pyyaml
+          python3 -c "import yaml; yaml.safe_load(open('docker-compose.yml'))"
+      - name: Validate docker compose
+        run: |
+          cp .env.example .env
+          sed -i 's/^N8N_ENCRYPTION_KEY=.*/N8N_ENCRYPTION_KEY=ci-placeholder/' .env
+          docker compose config -q
+      - name: Fail if a secret-looking value is committed
+        run: |
+          if grep -rEn --exclude-dir=.git --exclude=.env.example '(sk-[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{10,})' . ; then
+            echo "Possible secret committed"; exit 1; fi

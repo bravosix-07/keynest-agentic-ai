@@ -1,0 +1,41 @@
+listing_code,city,neighborhood,property_type,bedrooms,bathrooms,furnished,pets_allowed,price_usd,units_available,status,viewing_available,listing_url
+KN-AUS-001,Austin,East Austin,Studio,0,1,true,false,1030,1,Available,true,https://example.com/keynest/listings/KN-AUS-001
+KN-AUS-002,Austin,South Congress,House,4,2,false,true,3230,0,Rented,false,https://example.com/keynest/listings/KN-AUS-002
+KN-AUS-003,Austin,Mueller,House,3,2,false,false,2330,1,Available,true,https://example.com/keynest/listings/KN-AUS-003
+KN-AUS-004,Austin,Hyde Park,Apartment,3,2.5,false,true,2250,2,Available,true,https://example.com/keynest/listings/KN-AUS-004
+KN-AUS-005,Austin,East Austin,Apartment,2,2,true,false,1650,2,Available,true,https://example.com/keynest/listings/KN-AUS-005
+KN-AUS-006,Austin,South Congress,Apartment,1,1,false,false,1280,2,Available,true,https://example.com/keynest/listings/KN-AUS-006
+KN-AUS-007,Austin,Mueller,Studio,0,1,false,true,1040,0,Pending,true,https://example.com/keynest/listings/KN-AUS-007
+KN-AUS-008,Austin,Hyde Park,House,4,2.5,false,true,3090,1,Available,true,https://example.com/keynest/listings/KN-AUS-008
+KN-DEN-001,Denver,Capitol Hill,Studio,0,1,false,true,970,1,Available,true,https://example.com/keynest/listings/KN-DEN-001
+KN-DEN-002,Denver,RiNo,House,4,2.5,false,false,3520,1,Available,true,https://example.com/keynest/listings/KN-DEN-002
+KN-DEN-003,Denver,Highlands,House,3,2.5,true,true,2690,0,Rented,false,https://example.com/keynest/listings/KN-DEN-003
+KN-DEN-004,Denver,Capitol Hill,Apartment,3,3,true,false,2220,2,Available,true,https://example.com/keynest/listings/KN-DEN-004
+KN-DEN-005,Denver,RiNo,Apartment,2,2,false,false,1840,0,Pending,false,https://example.com/keynest/listings/KN-DEN-005
+KN-DEN-006,Denver,Highlands,Apartment,1,1,false,true,1370,1,Available,true,https://example.com/keynest/listings/KN-DEN-006
+KN-DEN-007,Denver,Capitol Hill,Studio,0,1,true,true,1080,0,Rented,false,https://example.com/keynest/listings/KN-DEN-007
+KN-DEN-008,Denver,RiNo,House,4,3,false,true,3180,1,Available,true,https://example.com/keynest/listings/KN-DEN-008
+KN-SEA-001,Seattle,Ballard,Apartment,1,1,false,true,1750,2,Available,true,https://example.com/keynest/listings/KN-SEA-001
+KN-SEA-002,Seattle,Fremont,Studio,0,1,false,false,1400,0,Pending,true,https://example.com/keynest/listings/KN-SEA-002
+KN-SEA-003,Seattle,Queen Anne,House,4,2.5,false,false,4010,1,Available,true,https://example.com/keynest/listings/KN-SEA-003
+KN-SEA-004,Seattle,Ballard,House,3,2,true,true,3090,1,Available,true,https://example.com/keynest/listings/KN-SEA-004
+KN-SEA-005,Seattle,Fremont,Apartment,3,2.5,true,false,2710,2,Available,true,https://example.com/keynest/listings/KN-SEA-005
+KN-SEA-006,Seattle,Queen Anne,Apartment,2,2,false,true,1990,0,Pending,false,https://example.com/keynest/listings/KN-SEA-006
+KN-SEA-007,Seattle,Ballard,Apartment,1,1,false,true,1690,1,Available,true,https://example.com/keynest/listings/KN-SEA-007
+KN-SEA-008,Seattle,Fremont,Studio,0,1,false,false,1290,1,Available,true,https://example.com/keynest/listings/KN-SEA-008
+KN-CHI-001,Chicago,Lincoln Park,Apartment,1,1,false,true,1480,0,Rented,false,https://example.com/keynest/listings/KN-CHI-001
+KN-CHI-002,Chicago,Wicker Park,Studio,0,1,false,true,1120,1,Available,true,https://example.com/keynest/listings/KN-CHI-002
+KN-CHI-003,Chicago,Logan Square,House,4,2,true,true,3350,1,Available,true,https://example.com/keynest/listings/KN-CHI-003
+KN-CHI-004,Chicago,Lincoln Park,House,3,2,true,true,2910,1,Available,true,https://example.com/keynest/listings/KN-CHI-004
+KN-CHI-005,Chicago,Wicker Park,Apartment,3,2.5,true,false,2300,0,Pending,true,https://example.com/keynest/listings/KN-CHI-005
+KN-CHI-006,Chicago,Logan Square,Apartment,2,2,false,false,1880,3,Available,true,https://example.com/keynest/listings/KN-CHI-006
+KN-CHI-007,Chicago,Lincoln Park,Apartment,1,1,false,false,1320,0,Pending,false,https://example.com/keynest/listings/KN-CHI-007
+KN-CHI-008,Chicago,Wicker Park,Studio,0,1,true,true,1140,0,Rented,false,https://example.com/keynest/listings/KN-CHI-008
+KN-RAL-001,Raleigh,Glenwood South,Apartment,1,1,false,true,1040,1,Available,true,https://example.com/keynest/listings/KN-RAL-001
+KN-RAL-002,Raleigh,North Hills,Studio,0,1,false,true,860,1,Available,true,https://example.com/keynest/listings/KN-RAL-002
+KN-RAL-003,Raleigh,Glenwood South,House,4,3,true,true,2600,0,Rented,false,https://example.com/keynest/listings/KN-RAL-003
+KN-RAL-004,Raleigh,North Hills,House,3,3,false,false,2150,1,Available,true,https://example.com/keynest/listings/KN-RAL-004
+KN-RAL-005,Raleigh,Glenwood South,Apartment,3,2.5,false,false,1790,1,Available,true,https://example.com/keynest/listings/KN-RAL-005
+KN-RAL-006,Raleigh,North Hills,Apartment,2,2,true,true,1460,1,Available,true,https://example.com/keynest/listings/KN-RAL-006
+KN-RAL-007,Raleigh,Glenwood South,Apartment,1,1,false,false,1140,1,Available,true,https://example.com/keynest/listings/KN-RAL-007
+KN-RAL-008,Raleigh,North Hills,Studio,0,1,false,true,810,1,Available,true,https://example.com/keynest/listings/KN-RAL-008

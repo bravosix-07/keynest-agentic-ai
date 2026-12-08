@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# n8n local data
+.n8n/
+n8n_data/
+
+# Python / OS / editor
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.idea/
+.vscode/
+*.log
